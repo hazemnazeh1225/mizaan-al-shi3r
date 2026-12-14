@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>مِيزَانٌ — حَيْثُ يُوزَنُ الْبَيَانُ</title>
-<meta name="claude:search" content="أداة عَروضية لتقطيع الشعر العربي ومعرفة بحره من البحور الستة عشر. تقرأ التشكيل وتكتب الأبيات بالكتابة العَروضية، وتبيّن التفعيلات والزحافات وموضع الكسر. فيها سجل بالأبيات السابقة، وجولة تعريفية، وثيم فاتح وداكن.">
+<meta name="claude:search" content="أداة عَروضية لتقطيع الشعر العربي ومعرفة بحره من البحور الستة عشر والبحور المهملة. تقرأ التشكيل وتكتب الأبيات بالكتابة العَروضية، وتبيّن التفعيلات والزحافات والعلل وموضع الكسر.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#a8741a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,9 +28,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 #logo:hover{transform:rotate(-12deg) scale(1.08)}
 h1{margin:0;font:700 clamp(2.8rem,9vw,4.4rem) var(--poet-font);color:var(--acc2);line-height:1.15;text-align:center}
 .sub{font:400 clamp(1.2rem,3.6vw,1.8rem) var(--poet-font);color:var(--mut);text-align:center}
-.sp{flex:1}
 .ib{background:var(--card);border:1px solid var(--line);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;color:var(--acc)}
 .ib:hover{border-color:var(--acc)}
+.ib svg{fill:none;stroke:currentColor}
 .dad-ico{font:700 1.45rem/1 'Amiri',serif}
 @media(max-width:480px){.ib{width:38px;height:38px}.tools{gap:5px}#logo{width:46px;height:46px;padding:8px}.mn{font-size:1.2rem}.hero{margin:40px 0 24px}}
 main{max-width:920px;margin:0 auto;padding:22px 16px 60px}
@@ -47,28 +47,33 @@ textarea{width:100%;min-height:130px;resize:vertical;border:0;outline:0;backgrou
 .res{margin-top:20px}
 .v{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
 .vt{font:400 1.35rem var(--poet-font);color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.arud-line{margin-top:8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px dashed var(--line);font:700 1.25rem var(--poet-font);color:var(--acc2);text-align:center}
-.arud-line small{display:block;font:500 .82rem Tajawal,sans-serif;color:var(--mut);margin-top:2px}
+.arud-line{margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px dashed var(--line);font:700 1.25rem var(--poet-font);color:var(--acc2);text-align:center}
+.hem-stack{display:flex;flex-direction:column;gap:6px;align-items:center}
+.hem-row{display:block;width:100%;text-align:center}
+.arud-line small{display:block;font:500 .82rem Tajawal,sans-serif;color:var(--mut);margin-top:6px}
 .bah{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 8px}
 .bah b{font:700 1.8rem var(--poet-font);color:var(--ok)}.bad b{color:var(--bad)}
 .chip{border:1px solid var(--line);background:none;border-radius:20px;padding:3px 12px;font-size:.85rem;color:var(--mut)}
 .chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.feet{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.f{flex:1 1 105px;min-width:100px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:8px 4px;animation:pop .4s both}
+.feet-wrap{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.shatr-box{border:1px solid var(--line);border-radius:14px;padding:10px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.shatr-lbl{font-size:.8rem;font-weight:700;color:var(--mut);margin-bottom:8px}
+.feet{display:flex;flex-wrap:wrap;gap:8px}
+.f{flex:1 1 112px;min-width:105px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:8px 5px;animation:pop .4s both;background:var(--card)}
 .f.ch{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .f.br{border:2px dashed var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
-.f .t{font:700 1.4rem var(--poet-font)}.f .n{font-size:.85rem;color:var(--acc2);font-weight:700}.f .z{font-size:.75rem;color:var(--mut)}.f code{font-size:.75rem;color:var(--mut);direction:ltr;display:block}
-.gap{flex:0 0 100%;height:0;border-top:1px dashed var(--line);margin:4px 0}
+.f .t{font:700 1.4rem var(--poet-font)}.f .n{font-size:1rem;font-family:var(--poet-font);color:var(--acc2);font-weight:700}.f .z{font-size:.75rem;color:var(--mut);line-height:1.45}.f code{font-size:.75rem;color:var(--mut);direction:ltr;display:block;margin-top:2px}
 .bin{direction:ltr;font-family:monospace;letter-spacing:2px;color:var(--mut);word-break:break-all;font-size:.85rem;margin-top:10px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .hi{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .hi div{flex:1;font:400 1.3rem var(--poet-font);white-space:pre-line}.hi small{display:block;font:500 .8rem Tajawal;color:var(--mut)}
 .hide{display:none!important}
 .tiles{display:flex;gap:12px;margin-bottom:16px}.tile{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 6px;font:700 1.3rem var(--poet-font);color:var(--mut)}.tile.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:var(--acc)}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--acc2);font-size:.9rem}.am{font:400 1.3rem/1.9 var(--poet-font)}.bn{font:700 1.35rem var(--poet-font);color:var(--acc2)}.ft{color:var(--mut);font-size:1.1rem}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}th{color:var(--acc2);font-size:.9rem}.am{font:400 1.25rem/1.85 var(--poet-font)}.bn{font:700 1.3rem var(--poet-font);color:var(--acc2)}.ft{color:var(--mut);font-size:1.05rem}
+.sec-head{margin:18px 0 10px;font:700 1.35rem var(--poet-font);color:var(--acc2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}.fb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 20px;font:700 1.7rem var(--poet-font);color:var(--acc2);transition:.2s}.fb:hover{transform:translateY(-3px)}.fb.on{background:var(--acc);color:var(--bg)}
 .fh{font:700 2.6rem var(--poet-font);text-align:center;color:var(--acc2)}.seg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}.pl{border-radius:12px;padding:6px 14px;text-align:center;border:1px solid var(--line)}.pl b{display:block;font:700 1.4rem var(--poet-font)}.pl small{color:var(--mut)}.pl.s{background:color-mix(in srgb,var(--ok) 14%,transparent)}.pl.w{background:color-mix(in srgb,var(--acc) 18%,transparent)}.pl.f{background:color-mix(in srgb,var(--bad) 14%,transparent)}
-.bd{border-radius:20px;padding:2px 12px;font-size:.85rem;font-weight:700}.bd.g{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}.bd.r{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.bd{border-radius:20px;padding:2px 12px;font-size:.82rem;font-weight:700;display:inline-block}.bd.g{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}.bd.r{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}.bd.m{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc2)}
 .soon{text-align:center;font:700 1.8rem var(--poet-font);color:var(--mut);padding:50px 0}
 .st{background:none;border:0;font-size:1.5rem;color:var(--line);padding:0 6px;transition:.2s}.st.on{color:var(--acc)}.st:hover{transform:scale(1.2)}.bah .st{margin-inline-start:auto}
 footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px solid var(--line);font-size:.9rem}
@@ -76,7 +81,6 @@ footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px 
 #hl{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px #000a;transition:all .35s;pointer-events:none;border:2px solid var(--acc)}
 #tc{position:fixed;width:min(320px,90vw);max-width:calc(100vw - 20px);background:var(--card);border:1px solid var(--acc);border-radius:16px;padding:14px;transition:all .35s;z-index:21}
 #tc p{margin:0 0 10px;line-height:1.7}
-/* نافذة اختيار الخط */
 #fmod{position:fixed;inset:0;background:#0009;z-index:30;display:grid;place-items:center;padding:16px;backdrop-filter:blur(2px)}
 .fbox{width:min(520px,95vw);max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--acc);border-radius:22px;padding:18px;box-shadow:0 20px 50px #0006;animation:pop .25s both}
 .fhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -97,9 +101,9 @@ footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px 
  <span class='mn'>مِيزَانٌ</span></div>
  <div class='tools'>
  <button class='ib' id='fntb' title='الخطوط العربية' aria-label='الخطوط العربية'><span class='dad-ico'>ض</span></button>
- <button class='ib' id='fvb' title='المفضلة' aria-label='المفضلة'><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z'/></svg></button>
- <button class='ib' id='bkb' title='الكتاب' aria-label='الكتاب'><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z'/></svg></button>
- <button class="ib" id="help" title="جولة تعريفية"><b>؟</b></button>
+ <button class='ib' id='fvb' title='المفضلة' aria-label='المفضلة'><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke="currentColor" stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z'/></svg></button>
+ <button class='ib' id='bkb' title='الكتاب' aria-label='الكتاب'><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke="currentColor" stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z'/><path d='M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z'/></svg></button>
+ <button class="ib" id="help" title="جولة تعريفية" aria-label="جولة تعريفية"><b>؟</b></button>
  <button class="ib" id="hist" title="التاريخ" aria-label="التاريخ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7H3M5 12H3M5 17H3M9 8h6M9 12h6"/></svg></button></div></div>
 <div class='hero'><h1>مِيزَانٌ</h1><div class="sub">حَيْثُ يُوزَنُ الْبَيَانُ</div></div>
 </header>
@@ -109,7 +113,7 @@ footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px 
   <textarea id="txt" placeholder="اكتب البيت مشكولًا هنا… (افصل بين الشطرين بـ … أو بمسافتين)"></textarea>
   <div id="keys"></div>
   <div class="row"><button class="pri" id="go">قَطِّعْ وَزِنْ ⚖</button><button class="sec" id="ex">مثال</button><button class="sec" id="clr">مسح</button></div>
-  <p class="hint">كل بيت في سطر. يُراعى فصل الشطرين وإشباع العَروض والضرب وهمزة الوصل والتنوين.</p>
+  <p class="hint">كل بيت في سطر. يُراعى فصل الشطرين وإشباع العَروض والضرب وهمزة الوصل والتنوين، وتُعدّ الزحافات والعلل القبيحة كسرًا للوزن.</p>
  </div>
  <div class="res" id="res"></div>
 </section>
@@ -119,7 +123,6 @@ footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px 
 </main>
 <footer>مدرسة الفيصل الشعرية 2026-2027 — جميع الحقوق محفوظة</footer>
 
-<!-- نافذة اختيار الخطوط -->
 <div id="fmod" class="hide" role="dialog" aria-modal="true" aria-labelledby="ftitle">
  <div class="fbox">
   <div class="fhead"><h3 id="ftitle">اخْتَرْ خَطَّ الْقَصِيدَةِ</h3><button class="sec" id="fclose" style="padding:6px 14px">إغلاق</button></div>
@@ -131,6 +134,7 @@ footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px 
 <script>
 const $=s=>document.querySelector(s);
 const ST={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
 // theme
 const root=document.documentElement;
 const th=ST.g('mz_th');if(th)root.dataset.theme=th;
@@ -167,29 +171,155 @@ $('#fmod').onclick=e=>{if(e.target.id=='fmod')$('#fmod').classList.add('hide')};
 
 // keys
 ['َ','ُ','ِ','ْ','ّ','ً','ٌ','ٍ'].forEach(m=>{const b=document.createElement('button');b.textContent='ـ'+m;b.onclick=()=>{const t=$('#txt'),s=t.selectionStart;t.setRangeText(m,s,t.selectionEnd,'end');t.focus()};$('#keys').append(b)});
-// ---------- العروض ----------
-const FT={F:['11010','فعولن'],M:['1101010','مفاعيلن'],A:['1011010','فاعلاتن'],S:['1010110','مستفعلن'],T:['1110110','متفاعلن'],W:['1101110','مفاعلتن'],L:['10110','فاعلن'],O:['1010101','مفعولات']};
+
+// ---------- المحرك العروضي ----------
+const FT={
+ F:['11010','فَعُولُنْ'],
+ M:['1101010','مَفَاعِيلُنْ'],
+ A:['1011010','فَاعِلَاتُنْ'],
+ S:['1010110','مُسْتَفْعِلُنْ'],
+ T:['1110110','مُتَفَاعِلُنْ'],
+ W:['1101110','مُفَاعَلَتُنْ'],
+ L:['10110','فَاعِلُنْ'],
+ O:['1010101','مَفْعُولَاتُ'],
+ B:['1010110','مُسْتَفْعِلُنْ'],
+ BL:['10110','فَاعِلُنْ'],
+ BF:['1110','فَعِلُنْ']
+};
 const OPN={b:'خبن',t:'طي',q:'قبض',k:'كف',z:'عصب',y:'إضمار',v:'وقص',h:'حذف',e:'قطع/قصر'};
+
+const CHANGED_FOOT={
+ F:{'1101':'فَعُولُ','110':'فَعُو','1100':'فَعُولْ','1010':'عُولُنْ','10':'فَعْ'},
+ M:{'110110':'مَفَاعِلُنْ','110101':'مَفَاعِيلُ','110100':'مَفَاعِيلْ','11010':'مَفَاعِي','101010':'فَاعِيلُنْ','10101':'فَاعِيلُ'},
+ A:{'111010':'فَعِلَاتُنْ','101101':'فَاعِلَاتُ','11101':'فَعِلَاتُ','10110':'فَاعِلُنْ','101100':'فَاعِلَاتْ','1110':'فَعِلُنْ','101010':'فَالَاتُنْ'},
+ S:{'110110':'مُتَفْعِلُنْ','101110':'مُسْتَعِلُنْ','11110':'مُتَعِلُنْ','101010':'مُسْتَفْعِلْ','11010':'مُتَفْعِلْ','10101100':'مُسْتَفْعِلَانْ'},
+ B:{'110110':'مُتَفْعِلُنْ','101110':'مُسْتَعِلُنْ','11110':'مُتَعِلُنْ','101010':'مُسْتَفْعِلْ','11010':'مُتَفْعِلْ'},
+ BL:{'1110':'فَعِلُنْ','1010':'فَاعِلْ','101100':'فَاعِلَانْ'},
+ BF:{'1110':'فَعِلُنْ','1100':'فَعْلُنْ','1010':'فَاعِلْ'},
+ T:{'1010110':'مُتْفَاعِلُنْ','110110':'مَفَاعِلُنْ','101110':'مُتْفَعِلُنْ','111010':'مُتَفَاعِلْ','1110':'مُتَفَا','11101100':'مُتَفَاعِلَانْ'},
+ W:{'1101010':'مَفَاعِلْتُنْ','110110':'مَفَاعَتُنْ','110101':'مَفَاعِلْتُ','11010':'مَفَاعِلْ','101110':'فَاعَلَتُنْ'},
+ L:{'1110':'فَعِلُنْ','1010':'فَاعِلْ','101100':'فَاعِلَانْ'},
+ O:{'110101':'فَعُولَاتُ','101101':'مُفْعَلَاتُ','11101':'فُعَلَاتُ','101010':'مَفْعُولَا','1010100':'مَفْعُولَاتْ'}
+};
+
+const BAD_FORM_NAMES=new Set(['الثلم','البتر','الخرم','الشتر','الخبل','الخزل','العقل','النقص','الوقص']);
+
+function isBadVariant(lab,bits,f){
+ if(!lab)return false;
+ for(const part of lab.split(' + ')){
+  if(BAD_FORM_NAMES.has(part.trim()))return true;
+ }
+ if(f=='T'&&(bits=='110110'||bits=='101110'))return true;
+ if(f=='S'&&bits=='11110')return true;
+ if(f=='W'&&(bits=='110110'||bits=='110101'||bits=='101110'))return true;
+ if(f=='O'&&bits=='11101')return true;
+ if(f=='F'&&(bits=='1010'||bits=='10'))return true;
+ if(f=='M'&&(bits=='101010'||bits=='10101'))return true;
+ if(f=='A'&&bits=='11101')return true;
+ return false;
+}
+
+function getFootLabel(f,bits,lab){
+ if(!lab)return FT[f][1];
+ const map=CHANGED_FOOT[f]||{};
+ if(map[bits])return map[bits];
+ if(f=='T'&&lab.includes('إضمار'))return 'مُتْفَاعِلُنْ';
+ if(f=='S'&&lab.includes('خبن'))return 'مُتَفْعِلُنْ';
+ if(f=='S'&&lab.includes('طي'))return 'مُسْتَعِلُنْ';
+ if(f=='S'&&lab.includes('قطع'))return 'مُسْتَفْعِلْ';
+ if(f=='F'&&lab.includes('قبض'))return 'فَعُولُ';
+ if(f=='F'&&lab.includes('حذف'))return 'فَعُو';
+ if(f=='F'&&lab.includes('قصر'))return 'فَعُولْ';
+ if(f=='M'&&lab.includes('قبض'))return 'مَفَاعِلُنْ';
+ if(f=='M'&&lab.includes('كف'))return 'مَفَاعِيلُ';
+ if(f=='M'&&lab.includes('حذف'))return 'مَفَاعِي';
+ if(f=='M'&&lab.includes('قصر'))return 'مَفَاعِيلْ';
+ if(f=='A'&&lab.includes('خبن'))return 'فَعِلَاتُنْ';
+ if(f=='A'&&lab.includes('كف'))return 'فَاعِلَاتُ';
+ if(f=='A'&&lab.includes('حذف'))return 'فَاعِلُنْ';
+ if(f=='A'&&lab.includes('قصر'))return 'فَاعِلَاتْ';
+ if(f=='A'&&(lab.includes('تشعيث')||bits=='101010'))return 'فَالَاتُنْ';
+ if(f=='L'&&lab.includes('خبن'))return 'فَعِلُنْ';
+ if(f=='L'&&lab.includes('قطع'))return 'فَاعِلْ';
+ if(f=='L'&&lab.includes('تشعيث'))return 'فَالُنْ';
+ if(f=='W'&&lab.includes('عصب'))return 'مَفَاعِلْتُنْ';
+ if(f=='W'&&lab.includes('قطف'))return 'مَفَاعِلْ';
+ if(f=='O'&&lab.includes('خبن'))return 'فَعُولَاتُ';
+ if(f=='O'&&lab.includes('طي'))return 'مُفْعَلَاتُ';
+ if(f=='O'&&lab.includes('كسف'))return 'مَفْعُولَا';
+ if(f=='O'&&lab.includes('وقف'))return 'مَفْعُولَاتْ';
+ return FT[f][1];
+}
+
 function ap(s,ops){const a=s.split(''),r=new Set,need={b:[1,'0'],t:[3,'0'],q:[4,'0'],k:[6,'0'],v:[1,'1'],y:[1,'1'],z:[4,'1']};
  for(const o of ops){const n=need[o];if(!n)continue;if(a[n[0]]!=n[1])return;if(o=='y'||o=='z')a[n[0]]='0';else r.add(n[0])}
  let x=a.filter((_,i)=>!r.has(i)).join('');
  if(ops.includes('h')){if(!x.endsWith('10')||x.length<4)return;x=x.slice(0,-2)}
  if(ops.includes('e')){if(!x.endsWith('10')||x.length<4)return;x=x.slice(0,-2)+'0'}
  return x}
-function forms(f,ops,ends){const base=FT[f][0],o=new Map([[base,{b:base,lab:'',f}]]),n=ops.length,subs=[];
+
+function forms(f,ops,ends){const base=FT[f][0],o=new Map([[base,{b:base,lab:'',f,bad:false,disp:FT[f][1]}]]),n=ops.length,subs=[];
  for(let m=1;m<1<<n;m++)subs.push([...ops].filter((_,i)=>m>>i&1).join(''));
  subs.sort((a,b)=>a.length-b.length);
- for(const s of subs.concat(ends)){const lit=/^\d/.test(s),x=lit?s:ap(base,s);if(x&&!o.has(x))o.set(x,{b:x,lab:lit?'تغيير':[...s].map(c=>OPN[c]).join(' + '),f})}
+ for(const s of subs.concat(ends)){
+  const lit=/^\d/.test(s),x=lit?s:ap(base,s);
+  if(x&&!o.has(x)){
+   const lab=lit?(f=='A'&&x=='101010'?'التشعيث':'تغيير عروضي'):[...s].map(c=>OPN[c]).join(' + ');
+   const bad=isBadVariant(lab,x,f);
+   const disp=getFootLabel(f,x,lab);
+   o.set(x,{b:x,lab,f,bad,disp});
+  }
+ }
  return[...o.values()]}
+
 const build=(sp,en)=>{const p=sp.split(' ');return p.map((q,i)=>{const[f,o]=q.split(':');return forms(f,o,i==p.length-1?en.split(' ').filter(Boolean):[])})};
-const MT=[['الطويل','F:q M:qk F:q M:q','q h'],['المديد','A:bk L:b A:bk','h e'],['البسيط','S:btk L:b S:btk L:b','b e'],
-['الوافر','W:z W:z F:q','q','W:z W:z',''],['الكامل','T:yv T:yv T:yv','y v e h','T:yv T:yv','y v'],['الهزج','M:k M:k M:k','h','M:k M:k','h'],
-['الرجز','S:btk S:btk S:btk','e','S:btk S:btk','e'],['الرمل','A:bk A:bk A:bk','h e','A:bk A:bk','h e'],
-['السريع','S:bt S:bt O:','1010101 10110 1110 1010'],['المنسرح','S:bt O: S:bt','b t'],['الخفيف','A:bk S:bk A:bk','h e','A:bk S:bk',''],
-['المضارع','M:k A:k','','',''],['المقتضب','O: S:bt','b t'],['المجتث','S:bt A:k','h e'],
-['المتقارب','F:q F:q F:q F:q','h e q'],['المتدارك','L:b L:b L:b L:b','e b']];
+
+const MT=[
+ ['الطويل','F:q M:qk F:q M:qk','q h e 11010 1101010'],
+ ['المديد','A:bk L:b A:bk','h e 1011010 101010 10110'],
+ ['البسيط','B:bt L:b B:bt BF:','e b 1010 1010110 10101100 11010'],
+ ['الوافر','W:z W:z F:q','q h 1101110','W:z W:z','q h'],
+ ['الكامل','T:y T:y T:y','y e h 1110110','T:y T:y','y e'],
+ ['الهزج','M:k M:k M:k','h e 1101010','M:k M:k','h e'],
+ ['الرجز','S:btk S:btk S:btk','e h 1010110','S:btk S:btk','e h'],
+ ['الرمل','A:bk A:bk A:bk','h e 1011010 101010','A:bk A:bk','h e 101010'],
+ ['السريع','S:bt S:bt O:bt','1010101 10110 1110 1010 1010110'],
+ ['المنسرح','S:bt O:bt S:bt','b t e 1010110'],
+ ['الخفيف','A:bk S:bk A:bk','h e 1011010 101010','A:bk S:bk','e 1011010 101010'],
+ ['المضارع','M:k A:k','','',''],
+ ['المقتضب','O:bt S:bt','b t e'],
+ ['المجتث','S:bt A:k','h e 1011010 101010'],
+ ['المتقارب','F:q F:q F:q F:q','h e q 11010'],
+ ['المتدارك','L:b L:b L:b L:b','e b 10110']
+];
+
+const NEGLECTED_METERS=[
+ {n:'المستطيل (مهمل)',circle:'المختلفة',keyText:'لَقَدْ هَاجَ اشْتِيَاقِي غَرِيرُ الطَّرْفِ أَحْوَرْ',feetText:'مَفَاعِيلُنْ فَعُولُنْ مَفَاعِيلُنْ فَعُولُنْ'},
+ {n:'الممتد (مهمل)',circle:'المختلفة',keyText:'صَادَ قَلْبِي غَزَالٌ أَحْوَرٌ ذُو دَلَالِ',feetText:'فَاعِلُنْ فَاعِلَاتُنْ فَاعِلُنْ فَاعِلَاتُنْ'},
+ {n:'المتوافر (مهمل)',circle:'المؤتلفة',keyText:'مَا وُقُوفُكَ بِالرَّكَائِبِ فِي الطَّلَلْ',feetText:'فَاعِلَاتُنْ فَاعِلَاتُنْ فَاعِلُنْ'},
+ {n:'المتئد (مهمل)',circle:'المشتبهة',keyText:'كُنْ لِأَخْلَاقِ التَّصَابِي مُسْتَمْرِيًا',feetText:'فَاعِلَاتُنْ فَاعِلَاتُنْ مُسْتَفْعِ لُنْ'},
+ {n:'المنسرد (مهمل)',circle:'المشتبهة',keyText:'عَلَى الْعَقْلِ فَعَوِّلْ فِي كُلِّ شَانِ',feetText:'مَفَاعِيلُنْ مَفَاعِيلُنْ فَاعِ لَاتُنْ'},
+ {n:'المطرد (مهمل)',circle:'المشتبهة',keyText:'كُنْ مُجِيرِي مِنَ الْأَشْجَانِ وَالْكَرْبِ',feetText:'فَاعِ لَاتُنْ مَفَاعِيلُنْ مَفَاعِيلُنْ'}
+];
+
+const NEGLECTED_SPECS={
+ 'المستطيل (مهمل)':build('M:qk F:q M:qk F:q','q h e'),
+ 'الممتد (مهمل)':build('L:b A:bk L:b A:bk','h e'),
+ 'المتوافر (مهمل)':build('A:bk A:bk L:b','e b'),
+ 'المتئد (مهمل)':build('A:bk A:bk S:bt','e'),
+ 'المنسرد (مهمل)':build('M:k M:k A:k','h e'),
+ 'المطرد (مهمل)':build('A:k M:k M:k','h e')
+};
+
 const MP=[];
-MT.forEach(([n,s,e,ms,me])=>{MP.push({n,sh:build(s,e),full:n=='المضارع'||n=='المقتضب'||n=='المجتث'});if(ms)MP.push({n:n+' (مجزوءًا)',sh:build(ms,me||'')})});
+MT.forEach(([n,s,e,ms,me])=>{
+ MP.push({n,sh:build(s,e),full:n=='المضارع'||n=='المقتضب'||n=='المجتث',neglected:false});
+ if(ms)MP.push({n:n+' (مجزوءًا)',sh:build(ms,me||''),full:false,neglected:false});
+});
+NEGLECTED_METERS.forEach(m=>{
+ MP.push({n:m.n,sh:NEGLECTED_SPECS[m.n],full:false,neglected:true});
+});
+
 const SP={'هذا':'هَاذَا','هذه':'هَاذِه*','هذي':'هَاذِي','هذان':'هَاذَانِ','هذين':'هَاذَيْنِ','هؤلاء':'هَاؤُلَاءِ','ذلك':'ذَالِكَ','ذلكم':'ذَالِكُمْ','ذلكما':'ذَالِكُمَا','أولئك':'أُلَائِكَ','كذلك':'كَذَالِكَ','هكذا':'هَاكَذَا','لكن':'لَاكِن*','الله':'اللَّاه*','لله':'لِلَّاه*','بالله':'بِاللَّاه*','والله':'وَاللَّاه*','فالله':'فَاللَّاه*','تالله':'تَاللَّاه*','ولله':'وَلِلَّاه*','الرحمن':'الرَّحْمَان*','رحمن':'رَحْمَان*','إله':'إِلَاه*','الإله':'الْإِلَاه*','داود':'دَاوُود*','مائة':'مِئَة*','عمرو':'عَمْر*','السماوات':'السَّمَاوَات*','سماوات':'سَمَاوَات*'};
 function parse(w){const L=[];for(const ch of w){const c=ch.charCodeAt(0);
  if(c==0x670){L.push({c:'ا',m:'',s:0,t:''});continue}
@@ -244,52 +374,172 @@ function arud(line){
   U.push(...r.U);
  });
  const bits=U.map(u=>u.b).join('');
- const prosody=segs.map(s=>s.text).join('  /  ');
+ const prosody=segs.map(s=>s.text).join('\n');
  const sound=U.map(u=>u.b?'/':'o').join('');
  return{U,bits,warn,segs,prosody,sound}
 }
-function run(bits,spec){let far={p:-1,k:0};
- function go(i,p,path){if(p>far.p)far={p,k:path.length,path:path.slice()};
-  if(i==spec.length)return p==bits.length?path.slice():null;
-  for(const v of spec[i])if(bits.startsWith(v.b,p)){path.push(v);const r=go(i+1,p+v.b.length,path);path.pop();if(r)return r}
-  return null}
- return{ok:go(0,0,[]),far,spec}}
-function analyze(line){const a=arud(line),ms=[];let best=null;
- for(const P of MP)for(const[feet,sep]of[[P.sh.concat(P.sh),P.sh.length],[P.sh,0]]){
-  const r=run(a.bits,feet);
-  if(r.ok)ms.push({n:P.n+(sep?'':' — شطر واحد'),path:r.ok,sep,rank:sep?0:1});
-  else if(!best||r.far.p>best.far.p)best={n:P.n,far:r.far,sep,spec:feet}
+
+function run(bits,spec){
+ let far={p:-1,k:0,path:[]};
+ let bestOk=null;
+
+ function scorePath(path){
+  let changes=0,badCount=0;
+  for(const v of path){
+   if(v.lab)changes++;
+   if(v.bad)badCount++;
+  }
+  return {badCount,changes};
  }
- ms.sort((x,y)=>x.rank-y.rank);
- return{a,ms,best,line}}
+
+ function go(i,p,path){
+  if(p>far.p||(p==far.p&&scorePath(path).changes<scorePath(far.path||[]).changes)){
+   far={p,k:path.length,path:path.slice()};
+  }
+  if(i==spec.length){
+   if(p==bits.length){
+    const sc=scorePath(path);
+    if(sc.badCount===0){
+     if(!bestOk||sc.changes<bestOk.changes){
+      bestOk={path:path.slice(),changes:sc.changes};
+     }
+    }
+   }
+   return;
+  }
+  for(const v of spec[i]){
+   if(v.bad)continue;
+   if(bits.startsWith(v.b,p)){
+    path.push(v);
+    go(i+1,p+v.b.length,path);
+    path.pop();
+   }
+  }
+ }
+
+ go(0,0,[]);
+ return{ok:bestOk?bestOk.path:null,changes:bestOk?bestOk.changes:999,far,spec};
+}
+
+function analyze(line){
+ const a=arud(line),ms=[];let best=null;
+ for(const P of MP){
+  for(const[feet,sep]of[[P.sh.concat(P.sh),P.sh.length],[P.sh,0]]){
+   const r=run(a.bits,feet);
+   if(r.ok){
+    ms.push({
+     n:P.n+(sep?'':' — شطر واحد'),
+     path:r.ok,
+     sep,
+     rank:(sep?0:1)+(P.neglected?2:0),
+     changes:r.changes
+    });
+   }else if(!best||r.far.p>best.far.p||(r.far.p==best.far.p&&r.far.path.length>best.far.path.length)){
+    best={n:P.n,far:r.far,sep,spec:feet};
+   }
+  }
+ }
+ ms.sort((x,y)=>(x.rank-y.rank)||(x.changes-y.changes));
+ return{a,ms,best,line};
+}
+
 // ---------- العرض ----------
 const RS=[];
 const gH=()=>{try{const a=JSON.parse(ST.g('mz_h')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function card(U,p,v,cls,name,z){const len=v.length;return`<div class="f ${cls}"><div class="t">${U.slice(p,p+len).map(u=>u.t).join('')}</div><div class="n">${name}</div><div class="z">${z}</div><code>${v}</code></div>`}
-function view(li,mi){const R=RS[li],{a,ms,best,line}=R;R.mi=mi;let h=`<div class="vt"><button class='st ${isW(line)?'on':''}' onclick='tw(${li})' title='مفضلة الوزن'>★</button> ${esc(line)}</div><div class="arud-line">${esc(a.prosody)}<small>الكتابة العروضية • الرموز: ${esc(a.sound)}</small></div>`;
- if(ms.length){const m=ms[mi];
-  h+=`<div class="bah"><span>البحر:</span><b>${m.n}</b>${ms.map((x,i)=>`<button class="chip ${i==mi?'on':''}" onclick="view(${li},${i})">${x.n}</button>`).join('')}</div><div class="feet">`;
-  let p=0;m.path.forEach((v,i)=>{if(m.sep&&i==m.sep)h+='<div class="gap"></div>';h+=card(a.U,p,v.b,v.lab?'ch':'',FT[v.f][1],v.lab?'زحاف/علة: '+v.lab:'سالمة');p+=v.b.length});h+='</div>'}
- else{const f=best.far;let p=0;h+=`<div class="bah bad"><span>لم يستقم الوزن — أقرب بحر:</span><b>${best.n}</b></div><div class="feet">`;
-  (f.path||[]).forEach(v=>{h+=card(a.U,p,v.b,v.lab?'ch':'',FT[v.f][1],v.lab||'سالمة');p+=v.b.length});
-  const nx=best.spec[f.k];if(nx){const fl=FT[nx[0].f];h+=card(a.U,p,fl[0],'br','⚠ كسر هنا','المتوقع: '+fl[1])}else h+=card(a.U,p,a.bits.slice(p),'br','⚠ زيادة','بعد نهاية الوزن');
-  h+='</div>'}
+function card(U,p,v,cls,name,z){
+ const len=v.length;
+ return`<div class="f ${cls}"><div class="t">${U.slice(p,p+len).map(u=>u.t).join('')}</div><div class="n">${name}</div><div class="z">${z}</div><code>${v}</code></div>`;
+}
+function renderProsodyBlock(prosody){
+ const parts=prosody.split('\n').filter(Boolean);
+ if(parts.length<=1)return `<div class="hem-row">${esc(prosody)}</div>`;
+ return `<div class="hem-stack">${parts.map((pt,i)=>`<div class="hem-row">${i===0?'الشطر الأول: ':'الشطر الثاني: '}${esc(pt)}</div>`).join('')}</div>`;
+}
+function renderFeetStacked(U,path,sep){
+ if(!sep){
+  let p=0;
+  return `<div class="feet-wrap"><div class="shatr-box"><div class="shatr-lbl">التفعيلات</div><div class="feet">${path.map(v=>{
+   const footName=v.disp||FT[v.f][1];
+   const desc=v.lab?`${v.lab} (أصلها: ${FT[v.f][1]})`:'سالمة';
+   const html=card(U,p,v.b,v.lab?'ch':'',footName,desc);
+   p+=v.b.length;
+   return html;
+  }).join('')}</div></div></div>`;
+ }
+ let p=0;
+ const s1=path.slice(0,sep).map(v=>{
+  const footName=v.disp||FT[v.f][1];
+  const desc=v.lab?`${v.lab} (أصلها: ${FT[v.f][1]})`:'سالمة';
+  const html=card(U,p,v.b,v.lab?'ch':'',footName,desc);
+  p+=v.b.length;
+  return html;
+ }).join('');
+ const s2=path.slice(sep).map(v=>{
+  const footName=v.disp||FT[v.f][1];
+  const desc=v.lab?`${v.lab} (أصلها: ${FT[v.f][1]})`:'سالمة';
+  const html=card(U,p,v.b,v.lab?'ch':'',footName,desc);
+  p+=v.b.length;
+  return html;
+ }).join('');
+ return `<div class="feet-wrap">
+  <div class="shatr-box"><div class="shatr-lbl">الشطر الأول (الصدر)</div><div class="feet">${s1}</div></div>
+  <div class="shatr-box"><div class="shatr-lbl">الشطر الثاني (العجز)</div><div class="feet">${s2}</div></div>
+ </div>`;
+}
+function view(li,mi){
+ const R=RS[li],{a,ms,best,line}=R;R.mi=mi;
+ const lineParts=splitHemistichs(line);
+ const dispLine=lineParts.length>=2
+  ? `<div class="hem-stack"><span class="hem-row">${esc(lineParts[0])}</span><span class="hem-row">${esc(lineParts[1])}</span></div>`
+  : `<span>${esc(line)}</span>`;
+ let h=`<div class="vt"><button class='st ${isW(line)?'on':''}' onclick='tw(${li})' title='مفضلة الوزن'>★</button> ${dispLine}</div><div class="arud-line">${renderProsodyBlock(a.prosody)}<small>الكتابة العروضية • الرموز: ${esc(a.sound)}</small></div>`;
+ if(ms.length){
+  const m=ms[mi];
+  h+=`<div class="bah"><span>البحر:</span><b>${m.n}</b>${ms.map((x,i)=>`<button class="chip ${i==mi?'on':''}" onclick="view(${li},${i})">${x.n}</button>`).join('')}</div>`;
+  h+=renderFeetStacked(a.U,m.path,m.sep);
+ }else{
+  const f=best.far;let p=0;
+  h+=`<div class="bah bad"><span>لم يستقم الوزن (أو وقع زحاف/علة قبيحة) — أقرب بحر:</span><b>${best.n}</b></div><div class="feet">`;
+  (f.path||[]).forEach(v=>{
+   const footName=v.disp||FT[v.f][1];
+   const desc=v.lab?`${v.lab} (أصلها: ${FT[v.f][1]})`:'سالمة';
+   h+=card(a.U,p,v.b,v.lab?'ch':'',footName,desc);
+   p+=v.b.length;
+  });
+  const nx=best.spec[f.k];
+  if(nx){
+   const fl=FT[nx[0].f];
+   h+=card(a.U,p,fl[0],'br','⚠ كسر هنا','المتوقع: '+fl[1]);
+  }else{
+   h+=card(a.U,p,a.bits.slice(p),'br','⚠ زيادة','بعد نهاية الوزن');
+  }
+  h+='</div>';
+ }
  h+=`<div class="bin">${a.bits}</div>`;
  if(a.warn)h+=`<p class="hint">تنبيه: وُجدت ${a.warn} حالة نقص تشكيل أو حرف بلا حركة؛ يُفضّل ضبط التشكيل لنتيجة أدق.</p>`;
- $('#v'+li).innerHTML=h}
-function go(ns){const lines=$('#txt').value.split('\n').map(s=>s.trim()).filter(Boolean);RS.length=0;$('#res').innerHTML='';
+ $('#v'+li).innerHTML=h;
+}
+
+function go(ns){
+ const lines=$('#txt').value.split('\n').map(s=>s.trim()).filter(Boolean);RS.length=0;$('#res').innerHTML='';
  lines.forEach((l,i)=>{RS.push(analyze(l));$('#res').insertAdjacentHTML('beforeend',`<div class="v" id="v${i}"></div>`);view(i,0)});
- if(lines.length&&!ns){const h=gH(),m=RS.map(r=>r.ms[0]?r.ms[0].n:'لم يستقم').join(' • ');
-  if(!h.length||h[0].t!=lines.join('\n'))h.unshift({t:lines.join('\n'),m,d:Date.now()});ST.s('mz_h',JSON.stringify(h.slice(0,100)))}}
+ if(lines.length&&!ns){
+  const h=gH(),m=RS.map(r=>r.ms[0]?r.ms[0].n:'لم يستقم').join(' • ');
+  if(!h.length||h[0].t!=lines.join('\n'))h.unshift({t:lines.join('\n'),m,d:Date.now()});
+  ST.s('mz_h',JSON.stringify(h.slice(0,100)));
+ }
+}
+
 const EXS=[
+ 'مَا أَحْسَنَ الدِّينَ وَالدُّنْيَا إِذَا اجْتَمَعَا … وَأَقْبَحَ الْكُفْرَ وَالْإِفْلَاسَ فِي الرَّجُلِ',
  'عَلَى قَدْرِ أَهْلِ العَزْمِ تَأْتِي العَزَائِمُ … وَتَأْتِي عَلَى قَدْرِ الكِرَامِ المَكَارِمُ',
- 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ … بِسِقْطِ اللِّوَى بَيْنَ الدَّخُولِ فَحَوْمَلِ',
- 'أَلَا طُلْ أَيُّهَا الطَّلَلُ الْبَالِي … وَهَلْ يَعْقِلُ عَنْكِ الْيَوْمَ ذُو سَامِعِ'
+ 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ … بِسِقْطِ اللِّوَى بَيْنَ الدَّخُولِ فَحَوْمَلِ'
 ];
 let exIdx=0;
 $('#go').onclick=()=>go();$('#clr').onclick=()=>{$('#txt').value='';$('#res').innerHTML=''};
 $('#ex').onclick=()=>{$('#txt').value=EXS[exIdx++%EXS.length];go()};
+
 // ---------- التاريخ ----------
 function hist(){const h=gH();$('#hl2').innerHTML=h.length?h.map((x,i)=>`<div class="hi"><div>${esc(x.t)}<small>${esc(x.m)} · ${new Date(x.d).toLocaleString('ar-EG')}</small></div><button class="sec" onclick="reuse(${i})">إعادة</button><button class="sec" onclick="del(${i})">✕</button></div>`).join(''):'<p class="hint">لا توجد أبيات موزونة بعد.</p>'}
 window.reuse=i=>{$('#txt').value=gH()[i].t;location.hash='';go()};
@@ -299,6 +549,7 @@ $('#hist').onclick=()=>{location.hash=location.hash=='#history'?'':'history'};
 function route(){const x=location.hash,h=x=='#history',b=x=='#book',f=x=='#fav';$('#home').classList.toggle('hide',h||b||f);$('#hv').classList.toggle('hide',!h);$('#bk').classList.toggle('hide',!b);$('#fv').classList.toggle('hide',!f);if(h)hist();if(f)favs();if(b)bahr();if(window.goatcounter&&typeof window.goatcounter.count==='function')window.goatcounter.count({path:location.pathname+(location.hash||'/')})}
 $('#bkb').onclick=()=>{location.hash=location.hash=='#book'?'':'book'};
 $('#fvb').onclick=()=>{location.hash=location.hash=='#fav'?'':'fav'};
+
 // ---------- المفضلة ----------
 let cf=0;
 const pl=s=>s.replace(/[\u064B-\u0652\u0670]/g,'');
@@ -307,6 +558,7 @@ const isF=n=>gF().includes('b:'+pl(n));
 function tg(k){let f=gF();f=f.includes(k)?f.filter(x=>x!=k):f.concat(k);ST.s('mz_f',JSON.stringify(f));const h=location.hash;if(h=='#book'){bahr();ft(cf)}else if(h=='#fav')favs()}
 function ftg(n){tg('b:'+pl(n))}
 window.tf=i=>ftg(BK[i][0]);
+window.tnf=i=>ftg(NEGLECTED_METERS[i].n);
 window.tfo=i=>tg('f:'+pl(FD[i][0]));
 const gW=()=>{try{const a=JSON.parse(ST.g('mz_fw')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const isW=t=>gW().some(x=>x.t==t);
@@ -316,20 +568,67 @@ function reuseW(i){const x=gW()[i];if(!x)return;$('#txt').value=x.t;location.has
 function openFoot(i){location.hash='book';route();document.querySelector("[data-p='p2']").click();ft(i)}
 function favs(){const w=gW(),f=gF();
  $('#q1').innerHTML=w.length?w.map((x,i)=>`<div class='hi'><div>${esc(x.t)}<small>${esc(x.m)}</small></div><button class='sec' onclick='reuseW(${i})'>تقطيع</button><button class='st on' onclick='delW(${i})' title='إزالة من المفضلة'>★</button></div>`).join(''):"<p class='hint'>لا توجد أبيات في مفضلة الوزن. اضغط ★ بجانب أي بيت وزنته لتحفظه هنا.</p>";
- const bs=BK.filter(b=>f.includes('b:'+pl(b[0]))),fs=FD.map((x,i)=>[x,i]).filter(([x])=>f.includes('f:'+pl(x[0])));
+ const allB=[...BK.map(b=>[b[0],b[1],b[2],b[3]]),...NEGLECTED_METERS.map(m=>[m.n,m.circle,m.keyText,m.feetText])];
+ const bs=allB.filter(b=>f.includes('b:'+pl(b[0]))),fs=FD.map((x,i)=>[x,i]).filter(([x])=>f.includes('f:'+pl(x[0])));
  $('#q2').innerHTML=bs.length||fs.length?bs.map(b=>`<div class='box' style='margin-bottom:12px'><div class='bah'><b>${b[0]}</b><span class='ft'>${b[1]}</span><button class='st on' data-k='b:${pl(b[0])}' onclick='tg(this.dataset.k)' title='إزالة من المفضلة'>★</button></div><div class='am'>${b[2]}</div><div class='ft am'>${b[3]}</div></div>`).join('')+fs.map(([x,i])=>`<div class='box' style='margin-bottom:12px'><div class='bah'><b>${x[0]}</b><span class='ft'>تفعيلة</span><button class='sec' onclick='openFoot(${i})'>التفاصيل</button><button class='st on' data-k='f:${pl(x[0])}' onclick='tg(this.dataset.k)' title='إزالة من المفضلة'>★</button></div><div class='seg'>${x[2].map(q=>`<span class='pl ${KC[q[0]]}'><b>${q[1]}</b><small>${q[0]}</small></span>`).join('')}</div></div>`).join(''):"<p class='hint'>لا يوجد شيء في مفضلة العروض. اضغط ★ بجانب أي بحر أو تفعيلة في الكتاب.</p>"}
-// ---------- الكتاب ----------
-const BK=[['الطَّوِيلُ','المختلفة','طَوِيلٌ لَهُ دُونَ الْبُحُورِ فَضَائِلُ','فَعُولُنْ مَفَاعِيلُنْ فَعُولُنْ مَفَاعِلُ'],['المَدِيدُ','المختلفة','لِمَدِيدِ الشِّعْرِ عِنْدِي صِفَاتُ','فَاعِلَاتُنْ فَاعِلُنْ فَاعِلَاتُ'],['البَسِيطُ','المختلفة','إِنَّ الْبَسِيطَ لَدَيْهِ يُبْسَطُ الْأَمَلُ','مُسْتَفْعِلُنْ فَاعِلُنْ مُسْتَفْعِلُنْ فَعِلُ'],['الوَافِرُ','المؤتلفة','بُحُورُ الشِّعْرِ وَافِرُهَا جَمِيلُ','مُفَاعَلَتُنْ مُفَاعَلَتُنْ فَعُولُ'],['الكَامِلُ','المؤتلفة','كَمُلَ الْجَمَالُ مِنَ الْبُحُورِ الْكَامِلُ','مُتَفَاعِلُنْ مُتَفَاعِلُنْ مُتَفَاعِلُ'],['الهَزَجُ','المجتلبة','عَلَى الْأَهْزَاجِ تَسْهِيلُ','مَفَاعِيلُنْ مَفَاعِيلُ'],['الرَّجَزُ','المجتلبة','فِي أَبْحُرِ الْأَرْجَازِ بَحْرٌ يَسْهُلُ','مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مُسْتَفْعِلُ'],['الرَّمَلُ','المجتلبة','رَمَلُ الْأَبْحُرِ تَرْوِيهِ الثِّقَاتُ','فَاعِلَاتُنْ فَاعِلَاتُنْ فَاعِلَاتُ'],['السَّرِيعُ','المشتبهة','بَحْرٌ سَرِيعٌ مَا لَهُ سَاحِلُ','مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ فَاعِلُ'],['المُنْسَرِحُ','المشتبهة','مُنْسَرِحٌ فِيهِ يُضْرَبُ الْمَثَلُ','مُسْتَفْعِلُنْ مَفْعُولَاتُ مُفْتَعِلُ'],['الخَفِيفُ','المشتبهة','يَا خَفِيفًا خَفَّتْ بِهِ الْحَرَكَاتُ','فَاعِلَاتُنْ مُسْتَفْعِ لُنْ فَاعِلَاتُ'],['المُضَارِعُ','المشتبهة','تَعُدُّ الْمُضَارِعَاتِ مَفَاعِيلُ فَاعِلَاتُنْ','مَفَاعِيلُ فَاعِلَاتُنْ'],['المُقْتَضَبُ','المشتبهة','اقْتَضِبْ كَمَا سَأَلُوا','مَفْعُولَاتُ مُسْتَفْعِلُ'],['المُجْتَثُّ','المشتبهة','إِنْ جُثَّتِ الْحَرَكَاتُ','مُسْتَفْعِلُنْ فَاعِلَاتُنْ'],['المُتَقَارِبُ','المتفقة','عَنِ الْمُتَقَارِبِ قَالَ الْخَلِيلُ','فَعُولُنْ فَعُولُنْ فَعُولُنْ فَعُولُ'],['المُتَدَارَكُ','المتفقة','حَرَكَاتُ الْمُحْدَثِ تَنْتَقِلُ','فَعِلُنْ فَعِلُنْ فَعِلُنْ فَعِلُ']];
-function bahr(){$('#p1').innerHTML='<div class="box tw"><table><tr><th>م</th><th>★</th><th>البحر</th><th>الدائرة</th><th>مفتاح صفي الدين الحلي</th></tr>'+BK.map((r,i)=>`<tr><td>${i+1}</td><td><button class='st ${isF(r[0])?'on':''}' onclick='tf(${i})' title='المفضلة'>★</button></td><td class='bn'>${r[0]}</td><td>${r[1]}</td><td class='am'>${r[2]}<br><span class='ft'>${r[3]}</span></td></tr>`).join('')+'</table></div>'}bahr();
+
+// ---------- البحور (العادية + المهملة بدون شرح موجز) ----------
+const BK=[
+ ['الطَّوِيلُ','المختلفة','طَوِيلٌ لَهُ دُونَ الْبُحُورِ فَضَائِلُ','فَعُولُنْ مَفَاعِيلُنْ فَعُولُنْ مَفَاعِلُ'],
+ ['المَدِيدُ','المختلفة','لِمَدِيدِ الشِّعْرِ عِنْدِي صِفَاتُ','فَاعِلَاتُنْ فَاعِلُنْ فَاعِلَاتُ'],
+ ['البَسِيطُ','المختلفة','إِنَّ الْبَسِيطَ لَدَيْهِ يُبْسَطُ الْأَمَلُ','مُسْتَفْعِلُنْ فَاعِلُنْ مُسْتَفْعِلُنْ فَعِلُنْ'],
+ ['الوَافِرُ','المؤتلفة','بُحُورُ الشِّعْرِ وَافِرُهَا جَمِيلُ','مُفَاعَلَتُنْ مُفَاعَلَتُنْ فَعُولُ'],
+ ['الكَامِلُ','المؤتلفة','كَمُلَ الْجَمَالُ مِنَ الْبُحُورِ الْكَامِلُ','مُتَفَاعِلُنْ مُتَفَاعِلُنْ مُتَفَاعِلُ'],
+ ['الهَزَجُ','المجتلبة','عَلَى الْأَهْزَاجِ تَسْهِيلُ','مَفَاعِيلُنْ مَفَاعِيلُ'],
+ ['الرَّجَزُ','المجتلبة','فِي أَبْحُرِ الْأَرْجَازِ بَحْرٌ يَسْهُلُ','مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مُسْتَفْعِلُ'],
+ ['الرَّمَلُ','المجتلبة','رَمَلُ الْأَبْحُرِ تَرْوِيهِ الثِّقَاتُ','فَاعِلَاتُنْ فَاعِلَاتُنْ فَاعِلَاتُ'],
+ ['السَّرِيعُ','المشتبهة','بَحْرٌ سَرِيعٌ مَا لَهُ سَاحِلُ','مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ فَاعِلُ'],
+ ['المُنْسَرِحُ','المشتبهة','مُنْسَرِحٌ فِيهِ يُضْرَبُ الْمَثَلُ','مُسْتَفْعِلُنْ مَفْعُولَاتُ مُفْتَعِلُ'],
+ ['الخَفِيفُ','المشتبهة','يَا خَفِيفًا خَفَّتْ بِهِ الْحَرَكَاتُ','فَاعِلَاتُنْ مُسْتَفْعِ لُنْ فَاعِلَاتُ'],
+ ['المُضَارِعُ','المشتبهة','تَعُدُّ الْمُضَارِعَاتِ مَفَاعِيلُ فَاعِلَاتُنْ','مَفَاعِيلُ فَاعِلَاتُنْ'],
+ ['المُقْتَضَبُ','المشتبهة','اقْتَضِبْ كَمَا سَأَلُوا','مَفْعُولَاتُ مُسْتَفْعِلُ'],
+ ['المُجْتَثُّ','المشتبهة','إِنْ جُثَّتِ الْحَرَكَاتُ','مُسْتَفْعِلُنْ فَاعِلَاتُنْ'],
+ ['المُتَقَارِبُ','المتفقة','عَنِ الْمُتَقَارِبِ قَالَ الْخَلِيلُ','فَعُولُنْ فَعُولُنْ فَعُولُنْ فَعُولُ'],
+ ['المُتَدَارَكُ','المتفقة','حَرَكَاتُ الْمُحْدَثِ تَنْتَقِلُ','فَعِلُنْ فَعِلُنْ فَعِلُنْ فَعِلُنْ']
+];
+
+function bahr(){
+ $('#p1').innerHTML=`
+  <div class="sec-head">البحور المستعملة الستة عشر</div>
+  <div class="box tw"><table>
+   <tr><th>م</th><th>★</th><th>البحر</th><th>الدائرة</th><th>المفتاح والتفعيلات</th></tr>
+   ${BK.map((r,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><button class='st ${isF(r[0])?'on':''}' onclick='tf(${i})' title='المفضلة'>★</button></td>
+    <td class='bn'>${r[0]}</td>
+    <td>${r[1]}</td>
+    <td class='am'>${r[2]}<br><span class='ft'>${r[3]}</span></td>
+   </tr>`).join('')}
+  </table></div>
+
+  <div class="sec-head"><span>البحور المهملة</span><span class="bd m">مهمل</span></div>
+  <div class="box tw"><table>
+   <tr><th>م</th><th>★</th><th>البحر</th><th>الحالة</th><th>التفعيلات والمثال</th></tr>
+   ${NEGLECTED_METERS.map((m,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><button class='st ${isF(m.n)?'on':''}' onclick='tnf(${i})' title='المفضلة'>★</button></td>
+    <td class='bn'>${m.n}</td>
+    <td><span class='bd m'>مهمل</span></td>
+    <td class='am'>${m.keyText}<br><span class='ft'>${m.feetText}</span></td>
+   </tr>`).join('')}
+  </table></div>`;
+}
+bahr();
+
 const FD=[['فَعُولُنْ','11010',[['وتد مجموع','فَعُو'],['سبب خفيف','لُنْ']],[['زحاف','القبض','فَعُولُ','1101','حسن'],['علة','الحذف','فَعُو','110','حسن'],['علة','القصر','فَعُولْ','1100','حسن'],['زحاف','الثلم','عُولُنْ','1010','قبيح'],['علة','البتر','فَعْ','10','قبيح']]],
 ['مَفَاعِيلُنْ','1101010',[['وتد مجموع','مَفَا'],['سبب خفيف','عِي'],['سبب خفيف','لُنْ']],[['زحاف','القبض','مَفَاعِلُنْ','110110','حسن'],['زحاف','الكف','مَفَاعِيلُ','110101','حسن'],['علة','القصر','مَفَاعِيلْ','110100','حسن'],['علة','الحذف','مَفَاعِي','11010','حسن'],['زحاف','الخرم','فَاعِيلُنْ','101010','قبيح'],['زحاف','الشتر','فَاعِيلُ','10101','قبيح']]],
-['فَاعِلَاتُنْ','1011010',[['سبب خفيف','فَا'],['وتد مجموع','عِلَا'],['سبب خفيف','تُنْ']],[['زحاف','الخبن','فَعِلَاتُنْ','111010','حسن'],['زحاف','الكف','فَاعِلَاتُ','101101','حسن'],['زحاف','الشكل','فَعِلَاتُ','11101','حسن'],['علة','الحذف','فَاعِلُنْ','10110','حسن'],['علة','القصر','فَاعِلَاتْ','101100','حسن'],['خبن + حذف','المخبون المحذوف','فَعِلُنْ','1110','حسن'],['زحاف','التشعيث','فَالَاتُنْ','101010','قبيح']]],
+['فَاعِلَاتُنْ','1011010',[['سبب خفيف','فَا'],['وتد مجموع','عِلَا'],['سبب خفيف','تُنْ']],[['زحاف','الخبن','فَعِلَاتُنْ','111010','حسن'],['زحاف','الكف','فَاعِلَاتُ','101101','حسن'],['زحاف','الشكل','فَعِلَاتُ','11101','قبيح'],['علة','الحذف','فَاعِلُنْ','10110','حسن'],['علة','القصر','فَاعِلَاتْ','101100','حسن'],['خبن + حذف','المخبون المحذوف','فَعِلُنْ','1110','حسن'],['علة','التشعيث','فَالَاتُنْ','101010','حسن']]],
 ['مُسْتَفْعِلُنْ','1010110',[['سبب خفيف','مُسْ'],['سبب خفيف','تَفْ'],['وتد مجموع','عِلُنْ']],[['زحاف','الخبن','مُتَفْعِلُنْ','110110','حسن'],['زحاف','الطي','مُسْتَعِلُنْ','101110','حسن'],['زحاف','الخبل','مُتَعِلُنْ','11110','قبيح'],['علة','القطع','مُسْتَفْعِلْ','101010','حسن'],['خبن + قطع','المخبون المقطوع','مُتَفْعِلْ','11010','حسن'],['علة','التذييل','مُسْتَفْعِلَانْ','10101100','حسن']]],
-['مُتَفَاعِلُنْ','1110110',[['فاصلة صغرى','مُتَفَا'],['وتد مجموع','عِلُنْ']],[['زحاف','الإضمار','مُتْفَاعِلُنْ','1010110','حسن'],['زحاف','الوقص','مَفَاعِلُنْ','110110','حسن'],['زحاف','الخزل','مُتْفَعِلُنْ','101110','قبيح'],['علة','القطع','مُتَفَاعِلْ','111010','حسن'],['علة','الحذذ','مُتَفَا','1110','حسن'],['علة','التذييل','مُتَفَاعِلَانْ','11101100','حسن']]],
+['مُتَفَاعِلُنْ','1110110',[['فاصلة صغرى','مُتَفَا'],['وتد مجموع','عِلُنْ']],[['زحاف','الوقص','مَفَاعِلُنْ','110110','قبيح'],['زحاف','الخزل','مُتْفَعِلُنْ','101110','قبيح'],['علة','القطع','مُتَفَاعِلْ','111010','حسن'],['علة','الحذذ','مُتَفَا','1110','حسن'],['علة','التذييل','مُتَفَاعِلَانْ','11101100','حسن']]],
 ['مَفَاعَلَتُنْ','1101110',[['وتد مجموع','مَفَا'],['فاصلة صغرى','عَلَتُنْ']],[['زحاف','العصب','مَفَاعِلْتُنْ','1101010','حسن'],['زحاف','العقل','مَفَاعَتُنْ','110110','قبيح'],['زحاف','النقص','مَفَاعِلْتُ','110101','قبيح'],['علة','القطف','مَفَاعِلْ','11010','حسن'],['زحاف','الخرم','فَاعَلَتُنْ','101110','قبيح']]],
-['فَاعِلُنْ','10110',[['سبب خفيف','فَا'],['وتد مجموع','عِلُنْ']],[['زحاف','الخبن','فَعِلُنْ','1110','حسن'],['علة','القطع','فَاعِلْ','1010','حسن'],['زحاف','التشعيث','فَالُنْ','1010','قبيح'],['علة','التذييل','فَاعِلَانْ','101100','حسن']]],
+['فَاعِلُنْ','10110',[['سبب خفيف','فَا'],['وتد مجموع','عِلُنْ']],[['زحاف','الخبن','فَعِلُنْ','1110','حسن'],['علة','القطع','فَاعِلْ','1010','حسن'],['علة','التشعيث','فَالُنْ','1010','حسن'],['علة','التذييل','فَاعِلَانْ','101100','حسن']]],
 ['مَفْعُولَاتُ','1010101',[['سبب خفيف','مَفْ'],['سبب خفيف','عُو'],['وتد مفروق','لَاتُ']],[['زحاف','الخبن','فَعُولَاتُ','110101','حسن'],['زحاف','الطي','مُفْعَلَاتُ','101101','حسن'],['زحاف','الخبل','فُعَلَاتُ','11101','قبيح'],['علة','الكسف','مَفْعُولَا','101010','حسن'],['علة','الوقف','مَفْعُولَاتْ','1010100','حسن']]],
-['مُسْتَفْعِ لُنْ','1010110',[['سبب خفيف','مُسْ'],['وتد مفروق','تَفْعِ'],['سبب خفيف','لُنْ']],[['زحاف','الخبن','مُتَفْعِ لُنْ','110110','حسن'],['زحاف','الكف','مُسْتَفْعِ لُ','101011','حسن'],['زحاف','الشكل','مُتَفْعِ لُ','11011','حسن'],['علة','الحذف','مُسْتَفْعِ','10101','حسن'],['علة','القصر','مُسْتَفْعِ لْ','101010','حسن']]],
+['مُسْتَفْعِ لُنْ','1010110',[['سبب خفيف','مُسْ'],['وتد مفروق','تَفْعِ'],['سبب خفيف','لُنْ']],[['زحاف','الخبن','مُتَفْعِ لُنْ','110110','حسن'],['زحاف','الكف','مُسْتَفْعِ لُ','101011','حسن'],['زحاف','الشكل','مُتَفْعِ لُ','11011','قبيح'],['علة','الحذف','مُسْتَفْعِ','10101','حسن'],['علة','القصر','مُسْتَفْعِ لْ','101010','حسن']]],
 ['فَاعِ لَاتُنْ','1011010',[['وتد مفروق','فَاعِ'],['سبب خفيف','لَا'],['سبب خفيف','تُنْ']],[['زحاف','الكف','فَاعِ لَاتُ','101101','حسن'],['علة','الحذف','فَاعِ لَا','10110','حسن'],['علة','القصر','فَاعِ لَاتْ','101100','حسن']]]];
 const KC={'سبب خفيف':'s','وتد مجموع':'w','وتد مفروق':'w','فاصلة صغرى':'f'};
 $('#p2').innerHTML='<div class="fg">'+FD.map((f,i)=>`<button class='fb' onclick='ft(${i})'>${f[0]}</button>`).join('')+'</div><div id="fd"></div>';
@@ -337,15 +636,16 @@ window.ft=i=>{cf=i;const f=FD[i];document.querySelectorAll('.fb').forEach((b,j)=
  $('#fd').innerHTML=`<div class='box'><div class='fh'>${f[0]} <button class='st ${gF().includes('f:'+pl(f[0]))?'on':''}' onclick='tfo(${i})' title='مفضلة العروض'>★</button></div><div class='bin' style='text-align:center'>${f[1]}</div><div class='seg'>${f[2].map(s=>`<span class='pl ${KC[s[0]]}'><b>${s[1]}</b><small>${s[0]}</small></span>`).join('')}</div><div class='tw'><table><tr><th>النوع</th><th>الاسم</th><th>الشكل</th><th>البنية</th><th>الحكم</th></tr>${f[3].map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class='am'>${c[2]}</td><td><code>${c[3]}</code></td><td><span class='bd ${c[4]=='حسن'?'g':'r'}'>${c[4]}</span></td></tr>`).join('')}</table></div></div>`};
 ft(0);
 document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const sc=b.closest('section');sc.querySelectorAll('.tile').forEach(x=>x.classList.toggle('on',x==b));sc.querySelectorAll('.pn').forEach(p=>p.classList.toggle('hide',p.id!=b.dataset.p))});
+
 // ---------- الجولة ----------
 const TS=[
  ['#txt','اكتب البيت هنا مشكولًا. كل بيت في سطر، ويمكنك الفصل بين الشطرين بـ … أو بمسافتين.'],
  ['#txt','سأكتب لك بيت امرئ القيس حرفًا حرفًا وحركةً حركةً…',1],
  ['#keys','أزرار التشكيل تساعدك على إدخال الفتحة والكسرة والضمة والسكون والشدة والتنوين.'],
- ['#go','اضغط هنا فيُقطَّع البيت إلى تفعيلات ويُعرف بحره من البحور الستة عشر، وتظهر الزحافات وموضع الكسر.'],
+ ['#go','اضغط هنا فيُقطَّع البيت إلى تفعيلات ويُعرف بحره، وتظهر التفعيلات بعد الزحاف أو العلة وموضع الكسر.'],
  ['#fntb','حرف الضاد (ض): اختر منه خطك المفضل للقصائد — النسخ أو الرقعة أو الثلث أو الكوفي — وسيُحفظ اختيارك تلقائيًا على جهازك!'],
  ['#fvb','المفضلة مربعان: «مفضلة الوزن» لأبياتك (★ بجانب كل بيت وزنته)، و«مفضلة العروض» لما تحفظه من البحور والتفعيلات.'],
- ['#bkb','هذا الكتاب: البحور ومفاتيحها، والتفعيلات بأسبابها وأوتادها وزحافاتها وعللها.'],
+ ['#bkb','هذا الكتاب: البحور العادية والمهملة، والتفعيلات بأسبابها وأوتادها وزحافاتها وعللها.'],
  ['#hist','هذا الدفتر هو «التاريخ»: كل ما وزنته سابقًا على هذا الجهاز.'],
  ['#logo','مِيزَانٌ! اضغط عليه لتبديل الثيم بين الفاتح والداكن. وبالتوفيق!']
 ];
