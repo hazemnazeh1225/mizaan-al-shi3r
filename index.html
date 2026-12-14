@@ -6,6 +6,8 @@
 <meta name="claude:search" content="أداة عَروضية لتقطيع الشعر العربي ومعرفة بحره من البحور الستة عشر. تقرأ التشكيل وتكتب الأبيات بالكتابة العَروضية، وتبيّن التفعيلات والزحافات وموضع الكسر. فيها سجل بالأبيات السابقة، وجولة تعريفية، وثيم فاتح وداكن.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Reem+Kufi:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script data-goatcounter="https://12hhhh.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 <style>
 :root{--bg:#f6efe0;--card:#fffaf0;--ink:#2a2118;--mut:#7a6a55;--acc:#a8741a;--acc2:#7c4a03;--ok:#2f7d4f;--bad:#c0392b;--line:#e2d3b5;--poet-font:'Amiri',serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1b1e;--card:#25262b;--ink:#ebe6da;--mut:#a3a3ad;--acc:#e3b04b;--acc2:#f3d089;--ok:#5fd08f;--bad:#ff7b6b;--line:#383a40;color-scheme:dark}}
@@ -289,7 +291,7 @@ window.reuse=i=>{$('#txt').value=gH()[i].t;location.hash='';go()};
 window.del=i=>{const h=gH();h.splice(i,1);ST.s('mz_h',JSON.stringify(h));hist()};
 $('#hc').onclick=()=>{ST.s('mz_h','[]');hist()};
 $('#hist').onclick=()=>{location.hash=location.hash=='#history'?'':'history'};
-function route(){const x=location.hash,h=x=='#history',b=x=='#book',f=x=='#fav';$('#home').classList.toggle('hide',h||b||f);$('#hv').classList.toggle('hide',!h);$('#bk').classList.toggle('hide',!b);$('#fv').classList.toggle('hide',!f);if(h)hist();if(f)favs();if(b)bahr()}
+function route(){const x=location.hash,h=x=='#history',b=x=='#book',f=x=='#fav';$('#home').classList.toggle('hide',h||b||f);$('#hv').classList.toggle('hide',!h);$('#bk').classList.toggle('hide',!b);$('#fv').classList.toggle('hide',!f);if(h)hist();if(f)favs();if(b)bahr();if(window.goatcounter&&typeof window.goatcounter.count==='function')window.goatcounter.count({path:location.pathname+(location.hash||'/')})}
 $('#bkb').onclick=()=>{location.hash=location.hash=='#book'?'':'book'};
 $('#fvb').onclick=()=>{location.hash=location.hash=='#fav'?'':'fav'};
 // ---------- المفضلة ----------
@@ -373,9 +375,6 @@ $('#tn').onclick=()=>{if(ti==TS.length-1)endT();else{ti++;step()}};$('#tb').oncl
 try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){try{location.hash=''}catch(_){}}
 addEventListener('hashchange',route);route();scrollTo(0,0);
 if(!ST.g('mz_tour'))setTimeout(tour,500);
-</script>
-<script data-goatcounter="https://12hhhh.goatcounter.com/count"
-async src="//gc.zgo.at/count.js">
 </script>
 </body>
 </html>
