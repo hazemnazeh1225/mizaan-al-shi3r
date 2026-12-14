@@ -2,34 +2,35 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>الْمِيزَانُ — الْوَزْنُ الصَّحِيحُ لِلْأَشْعَارِ</title>
+<title>مِيزَانٌ — حَيْثُ يُوزَنُ الْبَيَانُ</title>
 <meta name="claude:search" content="أداة عَروضية لتقطيع الشعر العربي ومعرفة بحره من البحور الستة عشر. تقرأ التشكيل وتكتب الأبيات بالكتابة العَروضية، وتبيّن التفعيلات والزحافات وموضع الكسر. فيها سجل بالأبيات السابقة، وجولة تعريفية، وثيم فاتح وداكن.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lateef:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Reem+Kufi:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6efe0;--card:#fffaf0;--ink:#2a2118;--mut:#7a6a55;--acc:#a8741a;--acc2:#7c4a03;--ok:#2f7d4f;--bad:#c0392b;--line:#e2d3b5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f6efe0;--card:#fffaf0;--ink:#2a2118;--mut:#7a6a55;--acc:#a8741a;--acc2:#7c4a03;--ok:#2f7d4f;--bad:#c0392b;--line:#e2d3b5;--poet-font:'Amiri',serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1b1e;--card:#25262b;--ink:#ebe6da;--mut:#a3a3ad;--acc:#e3b04b;--acc2:#f3d089;--ok:#5fd08f;--bad:#ff7b6b;--line:#383a40;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1a1b1e;--card:#25262b;--ink:#ebe6da;--mut:#a3a3ad;--acc:#e3b04b;--acc2:#f3d089;--ok:#5fd08f;--bad:#ff7b6b;--line:#383a40;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;background-image:radial-gradient(circle at 80% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 45%);min-height:100vh;transition:background .3s}
 header{padding:12px 16px 0}
 .tb{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mark{display:flex;align-items:center;gap:8px}.mn{font:700 1.5rem Amiri,serif;color:var(--acc2)}
+.mark{display:flex;align-items:center;gap:8px}.mn{font:700 1.5rem var(--poet-font);color:var(--acc2)}
 .tools{display:flex;gap:8px}.hero{text-align:center;margin:56px 0 34px}
 button{font:inherit;cursor:pointer;color:inherit}
 #logo{background:var(--card);border:2px solid var(--acc);border-radius:50%;padding:10px;width:58px;height:58px;color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 15%,transparent);transition:transform .5s}#logo svg{width:100%;height:100%;display:block}
 #logo:hover{transform:rotate(-12deg) scale(1.08)}
-h1{margin:0;font:700 clamp(2.8rem,9vw,4.4rem) Amiri,serif;color:var(--acc2);line-height:1.15;text-align:center}
-.sub{font:400 clamp(1.2rem,3.6vw,1.8rem) Amiri,serif;color:var(--mut);text-align:center}
+h1{margin:0;font:700 clamp(2.8rem,9vw,4.4rem) var(--poet-font);color:var(--acc2);line-height:1.15;text-align:center}
+.sub{font:400 clamp(1.2rem,3.6vw,1.8rem) var(--poet-font);color:var(--mut);text-align:center}
 .sp{flex:1}
 .ib{background:var(--card);border:1px solid var(--line);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;color:var(--acc)}
 .ib:hover{border-color:var(--acc)}
+.dad-ico{font:700 1.45rem/1 'Amiri',serif}
 @media(max-width:480px){.ib{width:38px;height:38px}.tools{gap:5px}#logo{width:46px;height:46px;padding:8px}.mn{font-size:1.2rem}.hero{margin:40px 0 24px}}
 main{max-width:920px;margin:0 auto;padding:22px 16px 60px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px -18px #000}
-textarea{width:100%;min-height:130px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink);font:400 1.7rem/2 Amiri,serif;text-align:center}
+textarea{width:100%;min-height:130px;resize:vertical;border:0;outline:0;background:transparent;color:var(--ink);font:400 1.7rem/2 var(--poet-font);text-align:center}
 #keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
-#keys button{background:none;border:1px solid var(--line);border-radius:10px;min-width:44px;height:40px;font:700 1.4rem Amiri,serif;color:var(--acc)}
+#keys button{background:none;border:1px solid var(--line);border-radius:10px;min-width:44px;height:40px;font:700 1.4rem var(--poet-font);color:var(--acc)}
 #keys button:hover{background:var(--acc);color:var(--bg)}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .pri{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:14px;padding:12px 34px;font-weight:700;font-size:1.1rem}
@@ -38,49 +39,62 @@ textarea{width:100%;min-height:130px;resize:vertical;border:0;outline:0;backgrou
 .hint{color:var(--mut);font-size:.85rem;text-align:center;margin:8px 0 0}
 .res{margin-top:20px}
 .v{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
-.vt{font:400 1.3rem Amiri,serif;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.arud-line{margin-top:8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px dashed var(--line);font:700 1.2rem Amiri,serif;color:var(--acc2);text-align:center}
+.vt{font:400 1.35rem var(--poet-font);color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.arud-line{margin-top:8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px dashed var(--line);font:700 1.25rem var(--poet-font);color:var(--acc2);text-align:center}
 .arud-line small{display:block;font:500 .82rem Tajawal,sans-serif;color:var(--mut);margin-top:2px}
 .bah{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 8px}
-.bah b{font:700 1.8rem Amiri,serif;color:var(--ok)}.bad b{color:var(--bad)}
+.bah b{font:700 1.8rem var(--poet-font);color:var(--ok)}.bad b{color:var(--bad)}
 .chip{border:1px solid var(--line);background:none;border-radius:20px;padding:3px 12px;font-size:.85rem;color:var(--mut)}
 .chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .feet{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .f{flex:1 1 105px;min-width:100px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:8px 4px;animation:pop .4s both}
 .f.ch{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .f.br{border:2px dashed var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
-.f .t{font:700 1.35rem Amiri,serif}.f .n{font-size:.85rem;color:var(--acc2);font-weight:700}.f .z{font-size:.75rem;color:var(--mut)}.f code{font-size:.75rem;color:var(--mut);direction:ltr;display:block}
+.f .t{font:700 1.4rem var(--poet-font)}.f .n{font-size:.85rem;color:var(--acc2);font-weight:700}.f .z{font-size:.75rem;color:var(--mut)}.f code{font-size:.75rem;color:var(--mut);direction:ltr;display:block}
 .gap{flex:0 0 100%;height:0;border-top:1px dashed var(--line);margin:4px 0}
 .bin{direction:ltr;font-family:monospace;letter-spacing:2px;color:var(--mut);word-break:break-all;font-size:.85rem;margin-top:10px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .hi{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.hi div{flex:1;font:400 1.25rem Amiri,serif;white-space:pre-line}.hi small{display:block;font:500 .8rem Tajawal;color:var(--mut)}
+.hi div{flex:1;font:400 1.3rem var(--poet-font);white-space:pre-line}.hi small{display:block;font:500 .8rem Tajawal;color:var(--mut)}
 .hide{display:none!important}
-.tiles{display:flex;gap:12px;margin-bottom:16px}.tile{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 6px;font:700 1.3rem Amiri,serif;color:var(--mut)}.tile.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:var(--acc)}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--acc2);font-size:.9rem}.am{font:400 1.25rem/1.9 Amiri,serif}.bn{font:700 1.3rem Amiri,serif;color:var(--acc2)}.ft{color:var(--mut);font-size:1.1rem}
-.fg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}.fb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 20px;font:700 1.7rem Amiri,serif;color:var(--acc2);transition:.2s}.fb:hover{transform:translateY(-3px)}.fb.on{background:var(--acc);color:var(--bg)}
-.fh{font:700 2.6rem Amiri,serif;text-align:center;color:var(--acc2)}.seg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}.pl{border-radius:12px;padding:6px 14px;text-align:center;border:1px solid var(--line)}.pl b{display:block;font:700 1.4rem Amiri,serif}.pl small{color:var(--mut)}.pl.s{background:color-mix(in srgb,var(--ok) 14%,transparent)}.pl.w{background:color-mix(in srgb,var(--acc) 18%,transparent)}.pl.f{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.tiles{display:flex;gap:12px;margin-bottom:16px}.tile{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 6px;font:700 1.3rem var(--poet-font);color:var(--mut)}.tile.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:var(--acc)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--acc2);font-size:.9rem}.am{font:400 1.3rem/1.9 var(--poet-font)}.bn{font:700 1.35rem var(--poet-font);color:var(--acc2)}.ft{color:var(--mut);font-size:1.1rem}
+.fg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}.fb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 20px;font:700 1.7rem var(--poet-font);color:var(--acc2);transition:.2s}.fb:hover{transform:translateY(-3px)}.fb.on{background:var(--acc);color:var(--bg)}
+.fh{font:700 2.6rem var(--poet-font);text-align:center;color:var(--acc2)}.seg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 16px}.pl{border-radius:12px;padding:6px 14px;text-align:center;border:1px solid var(--line)}.pl b{display:block;font:700 1.4rem var(--poet-font)}.pl small{color:var(--mut)}.pl.s{background:color-mix(in srgb,var(--ok) 14%,transparent)}.pl.w{background:color-mix(in srgb,var(--acc) 18%,transparent)}.pl.f{background:color-mix(in srgb,var(--bad) 14%,transparent)}
 .bd{border-radius:20px;padding:2px 12px;font-size:.85rem;font-weight:700}.bd.g{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}.bd.r{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
-.soon{text-align:center;font:700 1.8rem Amiri,serif;color:var(--mut);padding:50px 0}
+.soon{text-align:center;font:700 1.8rem var(--poet-font);color:var(--mut);padding:50px 0}
 .st{background:none;border:0;font-size:1.5rem;color:var(--line);padding:0 6px;transition:.2s}.st.on{color:var(--acc)}.st:hover{transform:scale(1.2)}.bah .st{margin-inline-start:auto}
 footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px solid var(--line);font-size:.9rem}
 #ov{position:fixed;inset:0;z-index:20}
 #hl{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px #000a;transition:all .35s;pointer-events:none;border:2px solid var(--acc)}
 #tc{position:fixed;width:min(320px,90vw);max-width:calc(100vw - 20px);background:var(--card);border:1px solid var(--acc);border-radius:16px;padding:14px;transition:all .35s;z-index:21}
 #tc p{margin:0 0 10px;line-height:1.7}
+/* نافذة اختيار الخط */
+#fmod{position:fixed;inset:0;background:#0009;z-index:30;display:grid;place-items:center;padding:16px;backdrop-filter:blur(2px)}
+.fbox{width:min(520px,95vw);max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--acc);border-radius:22px;padding:18px;box-shadow:0 20px 50px #0006;animation:pop .25s both}
+.fhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fhead h3{margin:0;font:700 1.45rem var(--poet-font);color:var(--acc2)}
+.flist{display:grid;gap:10px}
+.fopt{width:100%;text-align:right;background:var(--bg);border:1.5px solid var(--line);border-radius:15px;padding:12px 14px;transition:.2s;display:flex;flex-direction:column;gap:4px}
+.fopt:hover{border-color:var(--acc);transform:translateY(-1px)}
+.fopt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.fopt .fn{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--acc2);font-size:1rem}
+.fopt .fn small{font-weight:500;color:var(--mut);font-size:.8rem}
+.fopt .fp{font-size:1.35rem;line-height:1.8;color:var(--ink);text-align:center;padding-top:2px}
 </style>
 </head>
 <body>
 <header>
  <div class='tb'><div class='mark'>
  <button id="logo" title="تبديل الثيم" aria-label="تبديل الثيم"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v34M14 41h20M8 14h32"/><circle cx="24" cy="8" r="2.4" fill="currentColor"/><path d="M8 14 2 28a6 6 0 0 0 12 0zM40 14l-6 14a6 6 0 0 0 12 0z"/></svg></button>
- <span class='mn'>الْمِيزَانُ</span></div>
+ <span class='mn'>مِيزَانٌ</span></div>
  <div class='tools'>
+ <button class='ib' id='fntb' title='الخطوط العربية' aria-label='الخطوط العربية'><span class='dad-ico'>ض</span></button>
  <button class='ib' id='fvb' title='المفضلة' aria-label='المفضلة'><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z'/></svg></button>
  <button class='ib' id='bkb' title='الكتاب' aria-label='الكتاب'><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z'/></svg></button>
  <button class="ib" id="help" title="جولة تعريفية"><b>؟</b></button>
  <button class="ib" id="hist" title="التاريخ" aria-label="التاريخ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7H3M5 12H3M5 17H3M9 8h6M9 12h6"/></svg></button></div></div>
-<div class='hero'><h1>الْمِيزَانُ</h1><div class="sub">الْوَزْنُ الصَّحِيحُ لِلْأَشْعَارِ</div></div>
+<div class='hero'><h1>مِيزَانٌ</h1><div class="sub">حَيْثُ يُوزَنُ الْبَيَانُ</div></div>
 </header>
 <main>
 <section id="home">
@@ -92,11 +106,20 @@ footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px 
  </div>
  <div class="res" id="res"></div>
 </section>
-<section id="hv" class="hide"><div class="row" style="justify-content:space-between;margin:0 0 14px"><h2 style="margin:0;font-family:Amiri">التاريخ</h2><button class="sec" id="hc">مسح الكل</button></div><div id="hl2"></div></section>
+<section id="hv" class="hide"><div class="row" style="justify-content:space-between;margin:0 0 14px"><h2 style="margin:0;font-family:var(--poet-font)">التاريخ</h2><button class="sec" id="hc">مسح الكل</button></div><div id="hl2"></div></section>
 <section id='fv' class='hide'><div class='tiles'><button class='tile on' data-p='q1'>مفضلة الوزن</button><button class='tile' data-p='q2'>مفضلة العروض</button></div><div id='q1' class='pn'></div><div id='q2' class='pn hide'></div></section>
 <section id='bk' class='hide'><div class='tiles'><button class='tile on' data-p='p1'>البحور</button><button class='tile' data-p='p2'>تفعيلات</button><button class='tile' data-p='p3'>تعلم العروض</button></div><div id='p1' class='pn'></div><div id='p2' class='pn hide'></div><div id='p3' class='pn hide'><div class='soon'>قريبًا يُضاف محتوى</div></div></section>
 </main>
 <footer>مدرسة الفيصل الشعرية 2026-2027 — جميع الحقوق محفوظة</footer>
+
+<!-- نافذة اختيار الخطوط -->
+<div id="fmod" class="hide" role="dialog" aria-modal="true" aria-labelledby="ftitle">
+ <div class="fbox">
+  <div class="fhead"><h3 id="ftitle">اخْتَرْ خَطَّ الْقَصِيدَةِ</h3><button class="sec" id="fclose" style="padding:6px 14px">إغلاق</button></div>
+  <div class="flist" id="flist"></div>
+ </div>
+</div>
+
 <div id="ov" class="hide"><div id="hl"></div><div id="tc"><p id="tp"></p><div class="row" style="margin:0"><button class="sec" id="tb">السابق</button><button class="pri" id="tn" style="padding:8px 22px">التالي</button><button class="sec" id="ts">تخطّي</button></div></div></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -105,6 +128,36 @@ const ST={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){
 const root=document.documentElement;
 const th=ST.g('mz_th');if(th)root.dataset.theme=th;
 $('#logo').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';ST.s('mz_th',root.dataset.theme)};
+
+// ---------- الخطوط العربية ----------
+const FONTS=[
+ {id:'amiri',name:'خط النسخ (الأميري)',desc:'الخط الطباعي التراثي الأصيل للشعر',css:"'Amiri', serif"},
+ {id:'ruqaa',name:'خط الرقعة (عارف)',desc:'لمسة الخط اليدوي العربي الرشيق',css:"'Aref Ruqaa', serif"},
+ {id:'thuluth',name:'خط الثلث الديواني (لطيف)',desc:'انسيابية المخطوطات الشعرية الكلاسيكية',css:"'Lateef', serif"},
+ {id:'kufi',name:'الخط الكوفي (ريم كوفي)',desc:'هندسة تراثية أنيقة للعناوين والأبيات',css:"'Reem Kufi', sans-serif"},
+ {id:'naskh',name:'النسخ الصافي (نوتو)',desc:'وضوح فائق للحركات والتشكيل الدقيق',css:"'Noto Naskh Arabic', serif"}
+];
+let curFont=ST.g('mz_font')||'amiri';
+function applyFont(id){
+ const f=FONTS.find(x=>x.id==id)||FONTS[0];
+ curFont=f.id;
+ root.style.setProperty('--poet-font',f.css);
+ ST.s('mz_font',f.id);
+}
+function renderFonts(){
+ $('#flist').innerHTML=FONTS.map(f=>`<button class="fopt ${f.id==curFont?'on':''}" data-fid="${f.id}">
+  <div class="fn"><span>${f.name}</span><small>${f.id==curFont?'✓ مُفعَّل حاليًا':f.desc}</small></div>
+  <div class="fp" style="font-family:${f.css}">أَلَا فِي سَبِيلِ الْمَجْدِ مَا أَنَا فَاعِلُ</div>
+ </button>`).join('');
+ $('#flist').querySelectorAll('.fopt').forEach(btn=>{
+  btn.onclick=()=>{applyFont(btn.dataset.fid);renderFonts()};
+ });
+}
+applyFont(curFont);
+$('#fntb').onclick=()=>{renderFonts();$('#fmod').classList.remove('hide')};
+$('#fclose').onclick=()=>$('#fmod').classList.add('hide');
+$('#fmod').onclick=e=>{if(e.target.id=='fmod')$('#fmod').classList.add('hide')};
+
 // keys
 ['َ','ُ','ِ','ْ','ّ','ً','ٌ','ٍ'].forEach(m=>{const b=document.createElement('button');b.textContent='ـ'+m;b.onclick=()=>{const t=$('#txt'),s=t.selectionStart;t.setRangeText(m,s,t.selectionEnd,'end');t.focus()};$('#keys').append(b)});
 // ---------- العروض ----------
@@ -278,7 +331,17 @@ window.ft=i=>{cf=i;const f=FD[i];document.querySelectorAll('.fb').forEach((b,j)=
 ft(0);
 document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const sc=b.closest('section');sc.querySelectorAll('.tile').forEach(x=>x.classList.toggle('on',x==b));sc.querySelectorAll('.pn').forEach(p=>p.classList.toggle('hide',p.id!=b.dataset.p))});
 // ---------- الجولة ----------
-const TS=[['#txt','اكتب البيت هنا مشكولًا. كل بيت في سطر، ويمكنك الفصل بين الشطرين بـ … أو بمسافتين.'],['#txt','سأكتب لك بيت امرئ القيس حرفًا حرفًا وحركةً حركةً…',1],['#keys','أزرار التشكيل تساعدك على إدخال الفتحة والكسرة والضمة والسكون والشدة والتنوين.'],['#go','اضغط هنا فيُقطَّع البيت إلى تفعيلات ويُعرف بحره من البحور الستة عشر، وتظهر الزحافات وموضع الكسر.'],['#fvb','المفضلة مربعان: «مفضلة الوزن» لأبياتك (★ بجانب كل بيت وزنته)، و«مفضلة العروض» لما تحفظه من البحور والتفعيلات.'],['#bkb','هذا الكتاب: البحور ومفاتيحها، والتفعيلات بأسبابها وأوتادها وزحافاتها وعللها.'],['#hist','هذا الدفتر هو «التاريخ»: كل ما وزنته سابقًا على هذا الجهاز.'],['#logo','الميزان! اضغط عليه لتبديل الثيم بين الفاتح والداكن. وبالتوفيق!']];
+const TS=[
+ ['#txt','اكتب البيت هنا مشكولًا. كل بيت في سطر، ويمكنك الفصل بين الشطرين بـ … أو بمسافتين.'],
+ ['#txt','سأكتب لك بيت امرئ القيس حرفًا حرفًا وحركةً حركةً…',1],
+ ['#keys','أزرار التشكيل تساعدك على إدخال الفتحة والكسرة والضمة والسكون والشدة والتنوين.'],
+ ['#go','اضغط هنا فيُقطَّع البيت إلى تفعيلات ويُعرف بحره من البحور الستة عشر، وتظهر الزحافات وموضع الكسر.'],
+ ['#fntb','حرف الضاد (ض): اختر منه خطك المفضل للقصائد — النسخ أو الرقعة أو الثلث أو الكوفي — وسيُحفظ اختيارك تلقائيًا على جهازك!'],
+ ['#fvb','المفضلة مربعان: «مفضلة الوزن» لأبياتك (★ بجانب كل بيت وزنته)، و«مفضلة العروض» لما تحفظه من البحور والتفعيلات.'],
+ ['#bkb','هذا الكتاب: البحور ومفاتيحها، والتفعيلات بأسبابها وأوتادها وزحافاتها وعللها.'],
+ ['#hist','هذا الدفتر هو «التاريخ»: كل ما وزنته سابقًا على هذا الجهاز.'],
+ ['#logo','مِيزَانٌ! اضغط عليه لتبديل الثيم بين الفاتح والداكن. وبالتوفيق!']
+];
 let dm=0,sv='';
 const VS='قِفَا نَبكِ مِن ذِكرَى حَبِيبٍ وَمَنزِلِ\nبِسَقطِ اللِّوَى بَينَ الدَّخُولِ فَحَومَلِ';
 const MN={'\u064e':'فتحة','\u064f':'ضمة','\u0650':'كسرة','\u0652':'سكون','\u0651':'شدة','\u064b':'تنوين فتح','\u064c':'تنوين ضم','\u064d':'تنوين كسر'};
