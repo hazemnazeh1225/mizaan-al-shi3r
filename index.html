@@ -92,6 +92,16 @@ footer{text-align:center;color:var(--mut);padding:22px 12px 34px;border-top:1px 
 .fopt .fn{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--acc2);font-size:1rem}
 .fopt .fn small{font-weight:500;color:var(--mut);font-size:.8rem}
 .fopt .fp{font-size:1.35rem;line-height:1.8;color:var(--ink);text-align:center;padding-top:2px}
+
+.fi{display:grid;gap:10px;margin:4px 0 16px;padding:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.fi-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fi-k{font-weight:700;font-size:.85rem;color:var(--mut);min-width:58px}
+.fi-n{font-size:.88rem;color:var(--mut);line-height:1.9}
+.bd.o{background:var(--acc);color:var(--bg)}
+.bd.fr{background:none;border:1px solid var(--acc);color:var(--acc2)}
+.chip.bh{font:700 1.05rem var(--poet-font);color:var(--acc2);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.chip.nm{border-style:dashed;font:500 .95rem var(--poet-font);color:var(--mut)}
+.chip.ex{border-style:dotted;font:500 .9rem Tajawal,sans-serif;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -600,9 +610,9 @@ const BK=[
  ['السَّرِيعُ','المشتبهة','بَحْرٌ سَرِيعٌ مَا لَهُ سَاحِلُ','مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ فَاعِلُ'],
  ['المُنْسَرِحُ','المشتبهة','مُنْسَرِحٌ فِيهِ يُضْرَبُ الْمَثَلُ','مُسْتَفْعِلُنْ مَفْعُولَاتُ مُفْتَعِلُ'],
  ['الخَفِيفُ','المشتبهة','يَا خَفِيفًا خَفَّتْ بِهِ الْحَرَكَاتُ','فَاعِلَاتُنْ مُسْتَفْعِ لُنْ فَاعِلَاتُ'],
- ['المُضَارِعُ','المشتبهة','تَعُدُّ الْمُضَارِعَاتِ مَفَاعِيلُ فَاعِلَاتُنْ','مَفَاعِيلُ فَاعِلَاتُنْ'],
+ ['المُضَارِعُ','المشتبهة','تَعُدُّ الْمُضَارِعَاتِ مَفَاعِيلُ فَاعِلَاتُنْ','مَفَاعِيلُ فَاعِ لَاتُنْ'],
  ['المُقْتَضَبُ','المشتبهة','اقْتَضِبْ كَمَا سَأَلُوا','مَفْعُولَاتُ مُسْتَفْعِلُ'],
- ['المُجْتَثُّ','المشتبهة','إِنْ جُثَّتِ الْحَرَكَاتُ','مُسْتَفْعِلُنْ فَاعِلَاتُنْ'],
+ ['المُجْتَثُّ','المشتبهة','إِنْ جُثَّتِ الْحَرَكَاتُ','مُسْتَفْعِ لُنْ فَاعِلَاتُنْ'],
  ['المُتَقَارِبُ','المتفقة','عَنِ الْمُتَقَارِبِ قَالَ الْخَلِيلُ','فَعُولُنْ فَعُولُنْ فَعُولُنْ فَعُولُ'],
  ['المُتَدَارَكُ','المتفقة','حَرَكَاتُ الْمُحْدَثِ تَنْتَقِلُ','فَعِلُنْ فَعِلُنْ فَعِلُنْ فَعِلُنْ']
 ];
@@ -646,9 +656,36 @@ const FD=[['فَعُولُنْ','11010',[['وتد مجموع','فَعُو'],['س
 ['مُسْتَفْعِ لُنْ','1010110',[['سبب خفيف','مُسْ'],['وتد مفروق','تَفْعِ'],['سبب خفيف','لُنْ']],[['زحاف','الخبن','مُتَفْعِ لُنْ','110110','حسن'],['زحاف','الكف','مُسْتَفْعِ لُ','101011','حسن'],['زحاف','الشكل','مُتَفْعِ لُ','11011','قبيح'],['علة','الحذف','مُسْتَفْعِ','10101','حسن'],['علة','القصر','مُسْتَفْعِ لْ','101010','حسن']]],
 ['فَاعِ لَاتُنْ','1011010',[['وتد مفروق','فَاعِ'],['سبب خفيف','لَا'],['سبب خفيف','تُنْ']],[['زحاف','الكف','فَاعِ لَاتُ','101101','حسن'],['علة','الحذف','فَاعِ لَا','10110','حسن'],['علة','القصر','فَاعِ لَاتْ','101100','حسن']]]];
 const KC={'سبب خفيف':'s','وتد مجموع':'w','وتد مفروق':'w','فاصلة صغرى':'f'};
-$('#p2').innerHTML='<div class="fg">'+FD.map((f,i)=>`<button class='fb' onclick='ft(${i})'>${f[0]}</button>`).join('')+'</div><div id="fd"></div>';
+// ---------- نوع التفعيلة (أصلية/فرعية) والبحور التي تدخل فيها ----------
+// الأصل: ما ابتدأ بوتد (مجموع أو مفروق) | الفرع: ما ابتدأ بسبب (خفيف أو ثقيل).
+// المراجع: الدماميني «العيون الغامزة»، أحمد الهاشمي «ميزان الذهب»، وهو تقسيم الزمخشري ومن تبعه.
+// b: فهارس البحور المستعملة في BK | x: فهارس البحور المهملة في NEGLECTED_METERS | e: صور أخرى لها
+const FI=[
+ {t:'o',l:'خماسية',n:'وتد مجموع (فَعُو) ثم سبب خفيف (لُنْ). يتفرّع عنها «فاعلن» بتقديم السبب على الوتد (لُنْ فَعُو).',b:[0,14],x:[0],e:'الوافر: تظهر صورتها في عروضه وضربه المقطوف (مَفَاعِلْ تُنقل إلى فَعُولُنْ)'},
+ {t:'o',l:'سباعية',n:'وتد مجموع (مَفَا) ثم سببان خفيفان (عِي، لُنْ). يتفرّع عنها «مستفعلن» بتقديم السببين على الوتد، و«فاعلاتن» بتقديم السبب الأخير.',b:[0,5,11],x:[0,4,5]},
+ {t:'f',l:'سباعية',n:'سبب خفيف (فَا) ثم وتد مجموع (عِلَا) ثم سبب خفيف (تُنْ). فرع من «مفاعيلن» بتقديم السبب الأخير على الوتد. وتنبيه: وتدها مجموع، بخلاف «فاع لاتن» ذات الوتد المفروق.',b:[1,7,10,13],x:[1,2,3]},
+ {t:'f',l:'سباعية',n:'سببان خفيفان (مُسْ، تَفْ) ثم وتد مجموع (عِلُنْ). فرع من «مفاعيلن» بتقديم السببين على الوتد. وتنبيه: وتدها مجموع، بخلاف «مستفع لن» ذات الوتد المفروق.',b:[2,6,8,9,12],x:[]},
+ {t:'f',l:'سباعية',n:'فاصلة صغرى (مُتَفَا) ثم وتد مجموع (عِلُنْ). فرع من «مفاعلتن» بتقديم الفاصلة على الوتد (عَلَتُنْ مَفَا).',b:[4],x:[]},
+ {t:'o',l:'سباعية',n:'وتد مجموع (مَفَا) ثم فاصلة صغرى (عَلَتُنْ). يتفرّع عنها «متفاعلن» بتقديم الفاصلة على الوتد.',b:[3],x:[]},
+ {t:'f',l:'خماسية',n:'سبب خفيف (فَا) ثم وتد مجموع (عِلُنْ). فرع من «فعولن» بتقديم السبب على الوتد (لُنْ فَعُو).',b:[1,2,15],x:[1,2]},
+ {t:'f',l:'سباعية',n:'سببان خفيفان (مَفْ، عُو) ثم وتد مفروق (لَاتُ). فرع من «فاع لاتن» بتقديم السببين الخفيفين على الوتد (لَا تُنْ فَاعِ).',b:[8,9,12],x:[]},
+ {t:'f',l:'سباعية',n:'سبب خفيف (مُسْ) ثم وتد مفروق (تَفْعِ) ثم سبب خفيف (لُنْ). فرع من «فاع لاتن» بتقديم السبب الأخير على الوتد (تُنْ فَاعِ لَا). وهي غير «مستفعلن» لأن وتدها مفروق.',b:[10,13],x:[3],e:'المجتث: تُكتب في أكثر كتب العروض «مستفع لن»، وتكتبه بعض الكتب «مستفعلن»'},
+ {t:'o',l:'سباعية',n:'وتد مفروق (فَاعِ) ثم سببان خفيفان (لَا، تُنْ). يتفرّع عنها «مفعولات» و«مستفع لن».',b:[11],x:[4,5]}
+];
+const nbn=n=>n.replace(' (مهمل)','');
+window.fi=i=>{const d=FI[i];if(!d)return'';
+ const ch=(a,c)=>a.map(n=>`<span class='chip ${c}'>${n}</span>`).join('');
+ const used=ch(d.b.map(k=>BK[k][0]),'bh'),neg=ch(d.x.map(k=>nbn(NEGLECTED_METERS[k].n)),'nm');
+ return `<div class='fi'>
+  <div class='fi-r'><span class='fi-k'>النوع</span><span class='bd ${d.t=='o'?'o':'fr'}'>${d.t=='o'?'أصلية':'فرعية'}</span><span class='bd m'>${d.l}</span></div>
+  <div class='fi-n'>${d.n}</div>
+  <div class='fi-r'><span class='fi-k'>البحور</span>${used}</div>
+  ${d.x.length?`<div class='fi-r'><span class='fi-k'>المهملة</span>${neg}</div>`:''}
+  ${d.e?`<div class='fi-r'><span class='fi-k'>ملحوظة</span><span class='chip ex'>${d.e}</span></div>`:''}
+ </div>`};
+$('#p2').innerHTML='<p class="hint" style="margin:0 0 12px">الأصل ما ابتدأ بوتد (مجموع أو مفروق)، والفرع ما ابتدأ بسبب. وهي أربع تفعيلات أصلية وست فرعية. البحور بخط متصل مستعملة، وبخط متقطع مهملة.</p><div class="fg">'+FD.map((f,i)=>`<button class='fb' onclick='ft(${i})'>${f[0]}</button>`).join('')+'</div><div id="fd"></div>';
 window.ft=i=>{cf=i;const f=FD[i];document.querySelectorAll('.fb').forEach((b,j)=>b.classList.toggle('on',i==j));
- $('#fd').innerHTML=`<div class='box'><div class='fh'>${f[0]} <button class='st ${gF().includes('f:'+pl(f[0]))?'on':''}' onclick='tfo(${i})' title='مفضلة العروض'>★</button></div><div class='bin' style='text-align:center'>${f[1]}</div><div class='seg'>${f[2].map(s=>`<span class='pl ${KC[s[0]]}'><b>${s[1]}</b><small>${s[0]}</small></span>`).join('')}</div><div class='tw'><table><tr><th>النوع</th><th>الاسم</th><th>الشكل</th><th>البنية</th><th>الحكم</th></tr>${f[3].map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class='am'>${c[2]}</td><td><code>${c[3]}</code></td><td><span class='bd ${c[4]=='حسن'?'g':'r'}'>${c[4]}</span></td></tr>`).join('')}</table></div></div>`};
+ $('#fd').innerHTML=`<div class='box'><div class='fh'>${f[0]} <button class='st ${gF().includes('f:'+pl(f[0]))?'on':''}' onclick='tfo(${i})' title='مفضلة العروض'>★</button></div><div class='bin' style='text-align:center'>${f[1]}</div><div class='seg'>${f[2].map(s=>`<span class='pl ${KC[s[0]]}'><b>${s[1]}</b><small>${s[0]}</small></span>`).join('')}</div>${fi(i)}<div class='tw'><table><tr><th>النوع</th><th>الاسم</th><th>الشكل</th><th>البنية</th><th>الحكم</th></tr>${f[3].map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class='am'>${c[2]}</td><td><code>${c[3]}</code></td><td><span class='bd ${c[4]=='حسن'?'g':'r'}'>${c[4]}</span></td></tr>`).join('')}</table></div></div>`};
 ft(0);
 document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const sc=b.closest('section');sc.querySelectorAll('.tile').forEach(x=>x.classList.toggle('on',x==b));sc.querySelectorAll('.pn').forEach(p=>p.classList.toggle('hide',p.id!=b.dataset.p))});
 
